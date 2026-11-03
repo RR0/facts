@@ -152,7 +152,12 @@ that knows them; an older reader can be given the expanded export. Raw keyframes
 
 ## First step
 
-1. `@rr0/data`'s browser entry: done (7c5e097), to be published.
+Steps 1 to 3 done on 2026-11-03 (UFO@home, `src/engine/events`, Silly-le-Long's `events_silly.py`): the expansion gives add_van.py's 2107
+poses within 7 mm, 0.03 degree of heading and 0.1 of pitch, and the van within 1.1 cm. What the step taught: the phenomenon's direction is
+the place the observer stated (its shapes' middle is off by up to 2 degrees, its lights not being symmetric), its height its largest shape's
+(its body, not its lights).
+
+1. `@rr0/data`'s browser entry: done (7c5e097), published in 0.3.53.
 2. In UFO@home, the expanders of `drive`, `slowDown`, `lookAhead`, `glance`, `lean`, `watch`, and the composition with raw values.
 3. Silly-le-Long rewritten as events, both speed hypotheses differing by one parameter, its output compared with today's 2107
    keyframes (the same within a few centimetres and a few tenths of a degree).
