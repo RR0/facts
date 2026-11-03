@@ -59,10 +59,12 @@ New types this needs, to be defined in `@rr0/data` (they are things RR0 talks ab
   which UFO@home's `DecorKind` holds today and the model catalogue (`public/models/index.json`) describes.
 - Perhaps **Instrument** (eye, phone, camera, binoculars), which UFO@home's `Instruments` holds.
 
-**Constraint.** `@rr0/data` and `@rr0/place` publish a single entry point that also exports their Node-only services (glob, fs), so a
-browser bundle cannot import even their types today. UFO@home works round it by keeping structural copies (`engine/model/People.ts`)
-and converting at the edge (`engine/interop/rr0Data.ts`). facts, used in the browser, needs `@rr0/data` to publish its model apart:
-a `@rr0/data/model` subpath with the JSON types and the plain classes, and the services elsewhere. That change comes first.
+**Browser.** `@rr0/data` used to publish a single entry point that also exported its Node-only services (glob, fs), so a browser
+bundle could not import even its types, and UFO@home kept structural copies (`engine/model/People.ts`, converted at the edge in
+`engine/interop/rr0Data.ts`). Since `@rr0/data` 7c5e097, its `browser` export condition resolves `import { People } from "@rr0/data"`
+in a web application to the model alone (`dist/browser.js`), Node still to everything, with the same import; tree shaking keeps only
+what is used. facts, and UFO@home, can depend on it directly once it is published. `@rr0/place` needs the same before its values (not
+only its types) are used in a browser.
 
 ## An event in a file
 
@@ -136,7 +138,7 @@ derived").
 ## Where the code lives
 
 - **`@rr0/facts`** (this package, rewritten): the vocabulary. Event kinds, the schema of their parameters, their validation, their
-  text rendering and messages. Pure, browser-safe, depending on `@rr0/data/model`.
+  text rendering and messages. Pure, browser-safe, depending on `@rr0/data` (its browser entry).
 - **UFO@home's engine**: the expanders, which need its tracks, its scene's routes and its motion laws. Registered by `eventType`.
 - **rr0.org (cms)**: the text rendering of the biographical kinds (`birth`, `death`, `book`… which `@rr0/data`'s `RR0EventType`
   already lists), through facts.
@@ -150,7 +152,7 @@ that knows them; an older reader can be given the expanded export. Raw keyframes
 
 ## First step
 
-1. `@rr0/data/model`: the browser-safe subpath.
+1. `@rr0/data`'s browser entry: done (7c5e097), to be published.
 2. In UFO@home, the expanders of `drive`, `slowDown`, `lookAhead`, `glance`, `lean`, `watch`, and the composition with raw values.
 3. Silly-le-Long rewritten as events, both speed hypotheses differing by one parameter, its output compared with today's 2107
    keyframes (the same within a few centimetres and a few tenths of a degree).
