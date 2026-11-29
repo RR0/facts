@@ -1,5 +1,5 @@
 # facts
-[![CircleCI](https://dl.circleci.com/status-badge/img/gh/RR0/facts/tree/main.svg?style=svg)](https://dl.circleci.com/status-badge/redirect/gh/RR0/facts/tree/main)
+[![build_test](https://github.com/RR0/facts/actions/workflows/build_test.yml/badge.svg)](https://github.com/RR0/facts/actions/workflows/build_test.yml)
 
 Facts representation and rendering API
 

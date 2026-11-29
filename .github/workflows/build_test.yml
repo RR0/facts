@@ -1,0 +1,27 @@
+# Tests and builds the package on every push and pull request (replaces the CircleCI build_test workflow).
+name: build_test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build_and_test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Run tests
+        run: npm test
+      # The build script's own prebuild runs npm install again: tsc is called as the build script does it, without it.
+      - name: Build
+        run: npx tsc
