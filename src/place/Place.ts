@@ -1,6 +1,6 @@
-import {CityRenderer} from "place/City"
-import {Country, CountryRenderer} from "place/country/Country"
-import {StateRenderer} from "place/state/State"
+import {CityRenderer} from "./City.js"
+import {Country, CountryRenderer} from "./country/Country.js"
+import {StateRenderer} from "./state/State.js"
 
 
 export interface PlaceRenderer<R> extends CityRenderer<R>, StateRenderer<R>, CountryRenderer<R> {

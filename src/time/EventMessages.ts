@@ -1,7 +1,7 @@
-import {BirthMessage} from "time/people/birth/BirthMessage"
-import {FoundationMessage} from "time/org/foundation/FoundationMessage"
-import {OccupationMessage} from "time/people/occupation/OccupationMessage"
-import {StudyMessage} from "time/people/study/StudyMessage"
+import {BirthMessage} from "./people/birth/BirthMessage.js"
+import {FoundationMessage} from "./org/foundation/FoundationMessage.js"
+import {OccupationMessage} from "./people/occupation/OccupationMessage.js"
+import {StudyMessage} from "./people/study/StudyMessage.js"
 
 
 export interface EventMessages {

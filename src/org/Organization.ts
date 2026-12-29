@@ -1,9 +1,9 @@
-import {Company} from "org/Company"
-import {Army} from "org/Army"
-import {OrganizationRenderOptions} from "org/render/HTMLOrganizationRenderer"
-import {Timeline} from "time/Timeline"
-import {Country} from "place/country/Country"
-import {School} from "org/School"
+import {Company} from "./Company.js"
+import {Army} from "./Army.js"
+import {OrganizationRenderOptions} from "./render/HTMLOrganizationRenderer.js"
+import {Timeline} from "../time/Timeline.js"
+import {Country} from "../place/country/Country.js"
+import {School} from "./School.js"
 
 
 export interface OrganizationRenderer<R> {

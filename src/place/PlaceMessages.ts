@@ -1,4 +1,4 @@
-import {CountriesMessage} from "place/country/CountriesMessage"
+import {CountriesMessage} from "./country/CountriesMessage.js"
 
 
 export interface PlaceMessages {

@@ -1,8 +1,8 @@
-import {HTML, HTMLRenderer} from "HTMLRenderer"
-import {StudyEvent, StudyEventRenderer, StudyRenderOptions} from "./StudyEvent"
-import {OrganizationRenderer} from "org/Organization"
-import {WithEventMessages} from "time/EventMessages"
-import {HTMLPeopleRenderer} from "people/render/HTMLPeopleRenderer"
+import {HTML, HTMLRenderer} from "../../../HTMLRenderer.js"
+import {StudyEvent, StudyEventRenderer, StudyRenderOptions} from "./StudyEvent.js"
+import {OrganizationRenderer} from "../../../org/Organization.js"
+import {WithEventMessages} from "../../EventMessages.js"
+import {HTMLPeopleRenderer} from "../../../people/render/HTMLPeopleRenderer.js"
 import {Translation} from "@rr0/lang"
 import {StringUtils} from "@rr0/common"
 

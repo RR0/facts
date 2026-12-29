@@ -1,5 +1,5 @@
-import {CountryCode} from "place/country/CountryCode"
-import {Country} from "place/country/Country"
+import {CountryCode} from "./CountryCode.js"
+import {Country} from "./Country.js"
 
 export class Countries {
   /**

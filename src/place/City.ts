@@ -1,5 +1,5 @@
-import {Place} from "place/Place"
-import {State} from "place/state/State"
+import {Place} from "./Place.js"
+import {State} from "./state/State.js"
 
 
 export interface CityRenderer<R> {

@@ -1,6 +1,6 @@
-import {PeopleRenderOptions} from "people/render/HTMLPeopleRenderer"
-import {Timeline} from "time/Timeline"
-import {Country} from "place/country/Country"
+import {PeopleRenderOptions} from "./render/HTMLPeopleRenderer.js"
+import {Timeline} from "../time/Timeline.js"
+import {Country} from "../place/country/Country.js"
 import {Gender} from "@rr0/common"
 
 

@@ -1,4 +1,4 @@
-import {People} from "people/People"
+import {People} from "../people/People.js"
 import {Gender, UserPreferences} from "@rr0/common"
 
 export class User extends People {

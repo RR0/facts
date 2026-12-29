@@ -1,11 +1,11 @@
-import {PeopleEvent} from "time/people/PeopleEvent"
-import {OrganizationRenderOptions} from "org/render/HTMLOrganizationRenderer"
-import {RR0Time} from "time/Time"
-import {People} from "people/People"
-import {Place} from "place/Place"
-import {RR0EventType} from "time/Event"
-import {School} from "org/School"
-import {EventRenderOptions} from "time/EventRenderer"
+import {PeopleEvent} from "../PeopleEvent.js"
+import {OrganizationRenderOptions} from "../../../org/render/HTMLOrganizationRenderer.js"
+import {RR0Time} from "../../Time.js"
+import {People} from "../../../people/People.js"
+import {Place} from "../../../place/Place.js"
+import {RR0EventType} from "../../Event.js"
+import {School} from "../../../org/School.js"
+import {EventRenderOptions} from "../../EventRenderer.js"
 
 
 export interface StudyRenderOptions extends EventRenderOptions {

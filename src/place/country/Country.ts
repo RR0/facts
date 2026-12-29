@@ -1,5 +1,5 @@
-import {Place} from "place/Place"
-import {CountryCode} from "place/country/CountryCode"
+import {Place} from "../Place.js"
+import {CountryCode} from "./CountryCode.js"
 import {Gender} from "@rr0/common"
 
 

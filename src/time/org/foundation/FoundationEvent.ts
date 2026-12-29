@@ -1,13 +1,13 @@
-import {RR0Time} from "time/Time"
-import {RR0EventType} from "time/Event"
-import {OrganizationRenderOptions} from "org/render/HTMLOrganizationRenderer"
-import {Place} from "place/Place"
-import {OrganizationEvent} from "../OrganizationEvent"
-import {OccupationRenderOptions} from "time/people/occupation/OccupationEvent"
-import {Organization} from "org/Organization"
-import {People} from "people/People"
-import {PeopleRenderOptions} from "people/render/HTMLPeopleRenderer"
-import {EventRenderOptions} from "time/EventRenderer"
+import {RR0Time} from "../../Time.js"
+import {RR0EventType} from "../../Event.js"
+import {OrganizationRenderOptions} from "../../../org/render/HTMLOrganizationRenderer.js"
+import {Place} from "../../../place/Place.js"
+import {OrganizationEvent} from "../OrganizationEvent.js"
+import {OccupationRenderOptions} from "../../people/occupation/OccupationEvent.js"
+import {Organization} from "../../../org/Organization.js"
+import {People} from "../../../people/People.js"
+import {PeopleRenderOptions} from "../../../people/render/HTMLPeopleRenderer.js"
+import {EventRenderOptions} from "../../EventRenderer.js"
 
 
 export interface FoundationParentRenderOptions {

@@ -1,8 +1,8 @@
-import {RR0Time, TimeRenderer, TimeRenderOptions} from "time/Time"
-import {DateTime} from "time/DateTime"
-import {HTML, HTMLRenderer} from "HTMLRenderer"
-import {BeforeTime} from "time/BeforeTime"
-import {WithTimeMessages} from "time/TimeMessages"
+import {RR0Time, TimeRenderer, TimeRenderOptions} from "../Time.js"
+import {DateTime} from "../DateTime.js"
+import {HTML, HTMLRenderer} from "../../HTMLRenderer.js"
+import {BeforeTime} from "../BeforeTime.js"
+import {WithTimeMessages} from "../TimeMessages.js"
 import {Translation} from "@rr0/lang"
 import {KeyValue} from "@rr0/common"
 

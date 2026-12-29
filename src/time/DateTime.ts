@@ -1,5 +1,5 @@
-import {RR0Time, TimeRenderer, TimeRenderOptions} from "time/Time"
-import {BeforeTime} from "time/BeforeTime"
+import {RR0Time, TimeRenderer, TimeRenderOptions} from "./Time.js"
+import {BeforeTime} from "./BeforeTime.js"
 
 
 /**

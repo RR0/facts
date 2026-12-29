@@ -1,8 +1,8 @@
-import {HTML, HTMLRenderer} from "HTMLRenderer"
-import {OccupationEvent, OccupationEventRenderer, OccupationRenderOptions} from "./OccupationEvent"
-import {OrganizationRenderer} from "org/Organization"
-import {WithEventMessages} from "time/EventMessages"
-import {HTMLPeopleRenderer} from "people/render/HTMLPeopleRenderer"
+import {HTML, HTMLRenderer} from "../../../HTMLRenderer.js"
+import {OccupationEvent, OccupationEventRenderer, OccupationRenderOptions} from "./OccupationEvent.js"
+import {OrganizationRenderer} from "../../../org/Organization.js"
+import {WithEventMessages} from "../../EventMessages.js"
+import {HTMLPeopleRenderer} from "../../../people/render/HTMLPeopleRenderer.js"
 import {Translation} from "@rr0/lang"
 
 

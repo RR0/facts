@@ -1,12 +1,12 @@
-import {OccupationRenderOptions} from "time/people/occupation/OccupationEvent"
-import {RR0Time, TimeRenderFormat} from "time/Time"
-import {RR0EventType} from "time/Event"
-import {PeopleEvent} from "time/people/PeopleEvent"
-import {PeopleNameFormat, PeopleRenderOptions} from "people/render/HTMLPeopleRenderer"
-import {People} from "people/People"
-import {OrganizationDescriptionOptions} from "org/render/HTMLOrganizationRenderer"
-import {Place} from "place/Place"
-import {EventRenderOptions} from "time/EventRenderer"
+import {OccupationRenderOptions} from "../occupation/OccupationEvent.js"
+import {RR0Time, TimeRenderFormat} from "../../Time.js"
+import {RR0EventType} from "../../Event.js"
+import {PeopleEvent} from "../PeopleEvent.js"
+import {PeopleNameFormat, PeopleRenderOptions} from "../../../people/render/HTMLPeopleRenderer.js"
+import {People} from "../../../people/People.js"
+import {OrganizationDescriptionOptions} from "../../../org/render/HTMLOrganizationRenderer.js"
+import {Place} from "../../../place/Place.js"
+import {EventRenderOptions} from "../../EventRenderer.js"
 
 
 export class OccupationFormat {

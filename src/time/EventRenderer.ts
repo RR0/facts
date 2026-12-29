@@ -1,10 +1,10 @@
-import {BirthEventRenderer} from "time/people/birth/BirthEvent"
-import {OccupationEventRenderer} from "time/people/occupation/OccupationEvent"
-import {FoundationEventRenderer} from "time/org/foundation/FoundationEvent"
-import {StudyEventRenderer} from "time/people/study/StudyEvent"
-import {RR0Event} from "time/Event"
-import {PeopleRenderOptions} from "people/render/HTMLPeopleRenderer"
-import {TimeRenderOptions} from "time/Time"
+import {BirthEventRenderer} from "./people/birth/BirthEvent.js"
+import {OccupationEventRenderer} from "./people/occupation/OccupationEvent.js"
+import {FoundationEventRenderer} from "./org/foundation/FoundationEvent.js"
+import {StudyEventRenderer} from "./people/study/StudyEvent.js"
+import {RR0Event} from "./Event.js"
+import {PeopleRenderOptions} from "../people/render/HTMLPeopleRenderer.js"
+import {TimeRenderOptions} from "./Time.js"
 
 export interface EventRenderOptions {
   who: PeopleRenderOptions

@@ -1,5 +1,5 @@
-import {State} from "place/state/State"
-import {Countries} from "place/country/Countries"
+import {State} from "./State.js"
+import {Countries} from "../country/Countries.js"
 
 
 export class States {

@@ -1,5 +1,5 @@
-import {DateTime} from "time/DateTime"
-import {BeforeTime} from "time/BeforeTime"
+import {DateTime} from "./DateTime.js"
+import {BeforeTime} from "./BeforeTime.js"
 
 
 test('compare 2 dates', () => {

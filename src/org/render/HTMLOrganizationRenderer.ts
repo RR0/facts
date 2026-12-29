@@ -1,10 +1,10 @@
-import {HTML, HTMLRenderer} from "../../HTMLRenderer";
-import {Organization, OrganizationRenderer, OrganizationType} from "../Organization";
-import {Company} from "../Company";
-import {Army} from "../Army";
-import {PlaceRenderer} from "../../place/Place";
-import {WithOrgMessages} from "../OrgMessages";
-import {School} from "../School";
+import {HTML, HTMLRenderer} from "../../HTMLRenderer.js";
+import {Organization, OrganizationRenderer, OrganizationType} from "../Organization.js";
+import {Company} from "../Company.js";
+import {Army} from "../Army.js";
+import {PlaceRenderer} from "../../place/Place.js";
+import {WithOrgMessages} from "../OrgMessages.js";
+import {School} from "../School.js";
 import {Translation} from "@rr0/lang";
 import {ObjectUtils} from "@rr0/common";
 

@@ -1,5 +1,5 @@
-import {Organization, OrganizationRenderer, OrganizationType} from "org/Organization"
-import {OrganizationRenderOptions} from "org/render/HTMLOrganizationRenderer"
+import {Organization, OrganizationRenderer, OrganizationType} from "./Organization.js"
+import {OrganizationRenderOptions} from "./render/HTMLOrganizationRenderer.js"
 
 
 export class Company extends Organization {

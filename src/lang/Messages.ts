@@ -1,8 +1,8 @@
-import {WithTimeMessages} from "time/TimeMessages"
-import {WithEventMessages} from "time/EventMessages"
-import {WithPlaceMessages} from "place/PlaceMessages"
-import {WithOrgMessages} from "org/OrgMessages"
-import {WithPeopleMessages} from "people/PeopleMessages"
+import {WithTimeMessages} from "../time/TimeMessages.js"
+import {WithEventMessages} from "../time/EventMessages.js"
+import {WithPlaceMessages} from "../place/PlaceMessages.js"
+import {WithOrgMessages} from "../org/OrgMessages.js"
+import {WithPeopleMessages} from "../people/PeopleMessages.js"
 import {KeyValue} from "@rr0/common"
 
 

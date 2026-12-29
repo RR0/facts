@@ -1,7 +1,7 @@
-import {RR0Event, RR0EventType} from "time/Event"
-import {RR0Time} from "time/Time"
-import {People} from "people/People"
-import {Place} from "place/Place"
+import {RR0Event, RR0EventType} from "../Event.js"
+import {RR0Time} from "../Time.js"
+import {People} from "../../people/People.js"
+import {Place} from "../../place/Place.js"
 
 
 /**

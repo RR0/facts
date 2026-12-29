@@ -1,7 +1,7 @@
-import {People, PeopleRenderer} from "people/People"
-import {HTML, HTMLRenderer} from "HTMLRenderer"
+import {People, PeopleRenderer} from "../People.js"
+import {HTML, HTMLRenderer} from "../../HTMLRenderer.js"
 import {Translation} from "@rr0/lang"
-import {WithPeopleMessages} from "people/PeopleMessages"
+import {WithPeopleMessages} from "../PeopleMessages.js"
 
 
 export enum NameCase {

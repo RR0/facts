@@ -1,10 +1,10 @@
-import {CountryCode} from "place/country/CountryCode"
-import {Messages} from "./Messages"
-import {PlaceMessages} from "place/PlaceMessages"
-import {TimeMessages} from "time/TimeMessages"
-import {EventMessages} from "time/EventMessages"
-import {OrgMessages} from "org/OrgMessages"
-import {PeopleMessages} from "people/PeopleMessages"
+import {CountryCode} from "../place/country/CountryCode.js"
+import {Messages} from "./Messages.js"
+import {PlaceMessages} from "../place/PlaceMessages.js"
+import {TimeMessages} from "../time/TimeMessages.js"
+import {EventMessages} from "../time/EventMessages.js"
+import {OrgMessages} from "../org/OrgMessages.js"
+import {PeopleMessages} from "../people/PeopleMessages.js"
 import {KeyValue} from "@rr0/common"
 
 

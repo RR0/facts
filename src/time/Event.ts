@@ -1,6 +1,6 @@
-import {Place} from 'place/Place'
-import {RR0Time} from "time/Time"
-import {EventRenderer, EventRenderOptions} from "./EventRenderer"
+import {Place} from "../place/Place.js"
+import {RR0Time} from "./Time.js"
+import {EventRenderer, EventRenderOptions} from "./EventRenderer.js"
 
 
 export enum RR0EventType {

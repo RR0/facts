@@ -1,6 +1,6 @@
-import {HTMLPeopleRenderer, NameCase, PeopleNameFormat} from "./HTMLPeopleRenderer"
-import {People} from "people/People"
-import {messages_fr} from "lang/Messages_fr"
+import {HTMLPeopleRenderer, NameCase, PeopleNameFormat} from "./HTMLPeopleRenderer.js"
+import {People} from "../People.js"
+import {messages_fr} from "../../lang/Messages_fr.js"
 import {grammar_fr, Translation} from "@rr0/lang"
 import {Gender} from "@rr0/common"
 

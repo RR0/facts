@@ -1,4 +1,4 @@
-import {OrganizationType} from "org/Organization"
+import {OrganizationType} from "./Organization.js"
 
 
 export interface OrgMessages {

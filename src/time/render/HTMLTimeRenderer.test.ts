@@ -1,8 +1,8 @@
-import {messages_fr} from "../../lang/Messages_fr"
-import {HTMLTimeRenderer} from "time/render/HTMLTimeRenderer"
-import {DateTime} from "time/DateTime"
-import {TimeRenderFormat, TimeRenderOptions} from "time/Time"
-import {BeforeTime} from "time/BeforeTime"
+import {messages_fr} from "../../lang/Messages_fr.js"
+import {HTMLTimeRenderer} from "./HTMLTimeRenderer.js"
+import {DateTime} from "../DateTime.js"
+import {TimeRenderFormat, TimeRenderOptions} from "../Time.js"
+import {BeforeTime} from "../BeforeTime.js"
 import {grammar_fr, Translation} from "@rr0/lang"
 
 
