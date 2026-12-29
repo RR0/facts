@@ -1,141 +1,47 @@
-# facts
-[![build_test](https://github.com/RR0/facts/actions/workflows/build_test.yml/badge.svg)](https://github.com/RR0/facts/actions/workflows/build_test.yml)
+# @rr0/facts
 
-Facts representation and rendering API
+[![npm](https://img.shields.io/npm/v/@rr0/facts)](https://www.npmjs.com/package/@rr0/facts)
 
-## Installation
+Represent biographical facts (births, studies, occupations, foundations of organizations…) as objects, and render them
+as HTML sentences in English or French.
 
-```
-npm install @rr0/facts --save
-```
+> **Status: experimental, and not usable from npm.** The published version (0.1.11) cannot be imported, neither by Node
+> nor by a bundler: its modules refer to each other through paths that only its own build knows
+> (`Cannot find package 'user'`).
+>
+> To represent people, organizations, places and events, use:
+> - [`@rr0/data`](https://www.npmjs.com/package/@rr0/data), which is maintained and holds the model that this package started;
+> - [`@rr0/cms`](https://www.npmjs.com/package/@rr0/cms) to render them as HTML.
+>
+> A second version, where events stand for the data they imply, is described in a
+> [design note](https://github.com/RR0/facts/blob/main/docs/design.md). It is not implemented yet.
 
 ## Design
-Once facts are represented using assembled business objects 
-(`Time`, `Place`, `People`, `Organization`, and several `Event` subtypes),
-they can be provided as parameters to some `Renderer`, which will use a `Translator` to convert them to text (or HTML
- markup, etc.). 
 
-## Example
-Say we want to render the timeline of some people:
-```js
-import {
-  Translator, grammar_fr,
-  HTML, HTMLDocRenderer, HTMLDocRenderOptions,
-  Language, messages_en, messages_fr,
-  OrganizationDescriptionOptions,
-  PeopleNameFormat,
-  TimeRenderFormat,
-  User,
-} from '@rr0/facts';
+A fact is an `Event` about someone or some organization: a `BirthEvent`, a `StudyEvent`, an `OccupationEvent`, a
+`FoundationEvent`. Events are made of business objects (`People`, `Organization`, `City`, `Country`, `DateTime`…).
 
-// The timeline
-const hynek = new People(Gender.male, 'Josef', 'Hynek', 'Allen')
-const chicago = new City('Chicago', States.illinois)
-const birthDate = new DateTime(new Date(1910, 4, 1));
-const father = new People(Gender.male, 'Joseph')
-const cigarFactory = new Company(undefined, undefined, ['cigar'])
-father.events.add(new BirthEvent(father, undefined, Countries.cs))
-father.events.add(new OccupationEvent(father, OccupationRole.worker, cigarFactory, new BeforeTime(birthDate), Countries.cs))
-const mother = new People(Gender.female, 'Bertha')
-mother.events.add(new BirthEvent(mother, undefined, Countries.cs))
-hynek.events.add(new BirthEvent(hynek, birthDate, chicago, father, mother))
-const craneTech = new School(SchoolType.highSchool, 'craneTech')
-hynek.events.add(new StudyEvent(hynek, craneTech, new BeforeTime(new DateTime(new Date(1927, 1, 1)))))
+A renderer (`HTMLDocRenderer` for a whole biography, or one renderer per type of object) turns them into text, using:
 
-// The options
-const user = new User('fr');
-const language = languages[user.locale];
-const lang = new Translator(user.locale, messages_fr, grammar_fr);
-lang.add('craneTech', 'Lycée technique Crane');
+- a `Translation` from [`@rr0/lang`](https://www.npmjs.com/package/@rr0/lang), which holds the language, its grammar and its messages;
+- options that tell what to render, and how.
 
-const orgOptions = {
-  origin: true,
-  name: {short: true, long: true},
-  description: OrganizationDescriptionOptions.inline,
-  types: {army: {}, company: {products: true}}
-};
-const timeOptions = TimeRenderFormat.fullDate;
-const peopleOptions = PeopleNameFormat.full;
-const options: HTMLDocRenderOptions = {
-  title: {
-    name: peopleOptions.name
-  },
-  events: {
-    birth: {
-      verb: true,
-      who: peopleOptions,
-      time: timeOptions,
-      people: PeopleNameFormat.lastName,
-      parent: {
-        people: peopleOptions,
-        occupation: {
-          who: peopleOptions,
-          time: timeOptions,
-          verb: false,
-          type: true,
-          org: orgOptions,
-          role: true
-        }
-      }
-    },
-    occupation: {
-      who: peopleOptions,
-      time: timeOptions,
-      verb: true,
-      type: true,
-      org: orgOptions,
-      role: true
-    },
-    foundation: {
-      verb: true,
-      who: peopleOptions,
-      founders: {
-        occupation: {
-          who: peopleOptions,
-          org: orgOptions,
-          role: false,
-          time: timeOptions,
-          type: false,
-          verb: false
-        },
-        organization: orgOptions,
-        people: PeopleNameFormat.lastName
-      },
-      organization: orgOptions,
-      time: timeOptions
-    },
-    study: {
-      who: peopleOptions,
-      org: orgOptions,
-      role: false,
-      time: timeOptions,
-      type: false,
-      verb: true
-    }
-  }
-};
+For instance, these facts:
 
-// The rendering
-const docRenderer = new HTMLDocRenderer(lang);
-const contentHTML = docRenderer.render(hynek, options);
-```
-will return in `contentHTML` the HTML code:
-
-```html
-<h1>Josef Allen Hynek</h1>
-<p>Hynek naît le dimanche 1 mai 1910 à Chicago (Illinois, États-Unis), fils de Joseph (tchécoslovaque)Joseph est ouvrier chez une société produisant des cigares et Bertha (tchécoslovaque).</p>
-<p>Il étudie au Lycée technique Crane.</p></div>
+```ts
+const hynek = new People(Gender.male, "Josef", "Hynek", "Allen")
+const chicago = new City("Chicago", States.illinois)
+const father = new People(Gender.male, "Joseph")
+const mother = new People(Gender.female, "Bertha")
+hynek.events.add(new BirthEvent(hynek, new DateTime(new Date(1910, 4, 1)), chicago, father, mother))
 ```
 
-Change the parameters of the `Translator` to a `en` locale and to use 
-`messages_en`, and `grammar_en` and change the custom translation to:
-```js
-lang.add('craneTech', 'Crane Tech high school');
-```
-then you will get instead:
+are meant to be rendered as "Hynek was born on Sunday, May 1, 1910 at Chicago (Illinois, USA), son of Joseph and Bertha"
+in English, or "Hynek naît le dimanche 1 mai 1910 à Chicago (Illinois, États-Unis), fils de Joseph et Bertha" in French.
 
-```html
-<h1>Josef Allen Hynek</h1>
-<p>Hynek was born on Sunday, May 1, 1910 at Chicago (Illinois, USA), son of Joseph (czechoslovak)Joseph is worker for a company that sells cigars and Bertha (czechoslovak).</p>
-<p>He studies at the Crane Tech high school.</p>
-```
+See [`HTMLDocRenderer.test.ts`](https://github.com/RR0/facts/blob/main/src/HTMLDocRenderer.test.ts) for a complete
+example, with its rendering options.
+
+## License
+
+[MIT](LICENSE)
